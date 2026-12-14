@@ -1,0 +1,28 @@
+@model List<Entry>
+<h1>My notes</h1>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <form asp-action="Create" method="post">
+        <input name="title" placeholder="Title" required>
+        <textarea name="description" placeholder="Write here" required></textarea>
+        <button>Add note</button>
+    </form>
+}
+@if (Model.Count == 0) { <p>No entries yet.</p> }
+@foreach (var item in Model)
+{
+    <article>
+        <time>@item.Published.ToString("u")</time>
+        <h2>@item.Title</h2>
+        <p>@item.Description</p>
+        <details>
+            <summary>Edit note</summary>
+            <form method="post" asp-action="Edit" asp-route-id="@item.Id">
+                <input name="title" value="@item.Title" required>
+                <textarea name="description" required>@item.Description</textarea>
+                <button>Save changes</button>
+            </form>
+        </details>
+        <form asp-action="Delete" asp-route-id="@item.Id" method="post"><button>Delete</button></form>
+    </article>
+}
